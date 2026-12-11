@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francis Paul L. Bendal | Academic Portfolio</title>
+  <style>
+    :root {
+      --bg-paper: #f7f5f0;
+      --grid-line: rgba(15, 23, 42, 0.06);
+      --navy: #141c2b;
+      --orange: #e86324;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-badge {
+      background-color: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.1rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    main {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 1rem 0 3.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1.25fr 0.75fr;
+        padding: 3rem 0 4.5rem;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--orange);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--orange);
+    }
+
+    .course-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .meta-info {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .meta-info p {
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-width: 280px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .chip-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 0;
+    }
+
+    .chip-card {
+      position: relative;
+      width: 210px;
+      height: 230px;
+      background-color: var(--navy);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 20px 35px -10px rgba(20, 28, 43, 0.25);
+    }
+
+    .chip-dot {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--orange);
+    }
+
+    .chip-initials {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .chip-sub {
+      position: absolute;
+      bottom: 18px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      color: #94a3b8;
+    }
+
+    section.course-section {
+      padding-top: 3.5rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      color: var(--navy);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin: 0.25rem 0 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .card a:hover {
+      color: var(--orange);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-badge">FPB</a>
+      <nav>
+        <a href="#activities">Activities</a>
+        <a href="#assignments">Assignments</a>
+        <a href="#exercises">Exercises</a>
+        <a href="#quizzes">Quizzes</a>
+        <a href="#examinations">Examinations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          ACADEMIC PORTFOLIO
+        </div>
+
+        <h1>
+          Francis Paul L.
+          <span>Bendal</span>
+        </h1>
+
+        <p class="course-title">Introduction to Computing</p>
+        <div class="meta-info">
+          <p>SBIT-1H</p>
+          <p>BENJAMIN D. MOLINAR</p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#activities" class="btn btn-primary">Browse the coursework ↓</a>
+          <a href="#examinations" class="btn btn-secondary">View examinations</a>
+        </div>
+      </div>
+
+      <div class="chip-wrapper">
+        <div class="chip-card">
+          <span class="chip-dot"></span>
+          <div class="chip-initials">FPB</div>
+          <div class="chip-sub">SBIT-1H</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities" class="course-section">
+      <div class="section-header">
+        <h2>Activities</h2>
+        <p>Laboratory tasks and hands-on computing activities.</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div>
+            <span class="card-tag">Activity 01</span>
+            <h3>Activity 01 </h3>
+            <p>Short description of what you built or learned in this activity.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:w:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQD1BpJb0UHHT4zpp4bNtLi8Abpkzpj16fUy_C4dRDd8g0k
+" target="_blank" rel="noopener">Open output →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Activity 02</span>
+            <h3>Activity 02</h3>
+            <p>Short description of what you built or learned in this activity.</p>
+          </div>
+          <a href="
+          https://qcuph.sharepoint.com/:w:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQBthi8wAltAQaDhMW48WuBKAUta3lEmSxIPGjjAiKGqd_w" target="_blank" rel="noopener">Open output →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Activity 03</span>
+            <h3>Activity 03</h3>
+            <p>Short description of what you built or learned in this activity.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:i:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQCXLejv0uTRT6R-Swrcy63RAfuEg1-pORG5wLIwPQbXTq8 " target="_blank" rel="noopener">Open output →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Activity 04</span>
+            <h3>Activity 04</h3>
+            <p>Short description of what you built or learned in this activity.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:b:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQA0pSWcPQ9KTo4feWd5GmgGAYxCbE0vFbc9gKm1KKxIG2E " target="_blank" rel="noopener">Open output →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Activity 05</span>
+            <h3>Activity 05 </h3>
+            <p>Short description of what you built or learned in this activity.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:b:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQC362hxf_HNSZQ0Wav1adoLARYPhRgCiYcSxyE8DeSSq6s" target="_blank" rel="noopener">Open output →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Activity 06</span>
+            <h3>Activity 06 </h3>
+            <p>Short description of what you built or learned in this activity.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:w:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQCvxCM5HxmWRYNzHSss28mHAcowJne2ZWOnIaELr777sW0 " target="_blank" rel="noopener">Open output →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Activity 07</span>
+            <h3>Activity 07 </h3>
+            <p>Short description of what you built or learned in this activity.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:w:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQBryvPPAMNlQbOOU8dUhHxLAXQ3QufQBGxnE4ajmLA9zZc " target="_blank" rel="noopener">Open output →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="assignments" class="course-section">
+      <div class="section-header">
+        <h2>Assignments</h2>
+        <p>Take-home coursework, research, and documentation.</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div>
+            <span class="card-tag">Assignment 01</span>
+            <h3>Assignment 01 </h3>
+            <p>Short description of the assignment requirements and output.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:w:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQBvsf2D6sQyRLJ8EF_sgIcfAa0GtGBk0zdxQU3Im-cqz8s " target="_blank" rel="noopener">View file →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Assignment</span>
+            <h3>MENTAL HEALTH </h3>
+            <p>Short description of the assignment requirements and output.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:w:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQAsk_0LguN1SKwPuwpgcQ5PAcdudXJdBF9XRbnn81lAHUM " target="_blank" rel="noopener">View file →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Assignment 02</span>
+            <h3>Assignment 02 </h3>
+            <p>Short description of the assignment requirements and output.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:b:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQD8GXF4o-z8RZhkJzgemXTTAWoJp3Ztt-nirrYZs07zKfk" target="_blank" rel="noopener">View file →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="exercises" class="course-section">
+      <div class="section-header">
+        <h2>Exercises</h2>
+        <p>Practice drills and problem-solving exercises.</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div>
+            <span class="card-tag">Exercise 1 to 4</span>
+            <h3>Exercise 1 to 4 </h3>
+            <p>Short description of the exercise topic.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:i:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQBYecc4M4kzTZZ1l95TVnuwAQVRUz6NLAwB0TU4u9l2W98" target="_blank" rel="noopener">View exercise →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Exercise 5</span>
+            <h3>Exercise 5</h3>
+            <p>Short description of the exercise topic.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:i:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQAsLCt825kZQ6EKr3hvkZwFAXHFeCsssq0L17NPjKmwIPg" target="_blank" rel="noopener">View exercise →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Exercise 2</span>
+            <h3>Exercise 2 Final</h3>
+            <p>Short description of the exercise topic.</p>
+          </div>
+          <a href="https://qcuph.sharepoint.com/:w:/s/IT3HAR101-ARCHITECTUREANDORGANIZATION/IQBMFZVFHBHdQpJDAI7z6h4ZAb9_nkpOf0WVBtzdE3szwLc" target="_blank" rel="noopener">View exercise →</a>
+        </article>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer>
+    <p>Francis Paul L. Bendal • SBIT-1H • Academic Portfolio</p>
+  </footer>
+
+</body>
+</html>
